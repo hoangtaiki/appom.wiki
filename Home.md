@@ -22,7 +22,7 @@ email.send_keys('duchoang.vp@gmail.com')
 _With implicit waits we avoid specifying waiting time._
 
 ## Implicit waits in Appom
-To avoid depend on Selenium we implemented Wait class ourselves.
+To avoid depending on Selenium we implemented Wait class ourselves.
 
 Default Appom implicit wait time is 20 seconds. But we can configure by
 
@@ -32,22 +32,69 @@ Appom.configure do |config|
 end
 ```
 
-### Element
-We apply implicit waits for `element` to help us can use element directly like
+### Section and Sections
+Section is defined as a special element within a page. Sections can contain element, elements or even other section.
 ```ruby
-login_page = LoginPage.new
-login_page.email.send_keys('duchoang.vp@gmail.com')
+class PersonalitySection < Section
+  element :character_header, 'id', 'com.hoangtaiki:id/character_header'
+  element :character_description, 'id', 'com.hoangtaiki:id/character_description'
+  element :character_image, 'id', 'com.hoangtaiki:id/character_image'
+  element :badge_image, 'id', 'com.hoangtaiki:id/badge_image'
+end
 ```
- 
-### has_#{element_name}?
-That function allow we can wait and check an element exist on screen
-An element is considered to exist when we get at least one element from Appium reponse
+And we can define a section element inside a Page
+```ruby
+class ProfileScreen < Page
+  element :back_button, 'id', 'com.hoangtaiki:id/back_button'
+  element :star_button, 'id', 'com.hoangtaiki:id/star_button'
+  element :avatar_image, 'id', 'com.hoangtaiki:id/avatar_image'
 
-### has_no_#{element_name}?
-That function allow we can wait and check an element don't exist on screen
-An element is considered to be non-existent when we can't get at least one element from Appium reponse
+  section :section_emotional, PersonalitySection, 'id', 'com.hoangtaiki:id/section_emotional'
+  section :section_extroversion, PersonalitySection, 'id', 'com.hoangtaiki:id/section_extroversion
+end
+```
 
-### get_all_#{element_name}
-There is a special point of `find_elements` Appom function is:
-Response from Appium when call that function always return with status 200. If the elements are looked for does not appear we will get empty array. This is not good in case we want to get the elements that we need.
-`get_all_#{element_name}` function will try to get all elements util not get empty array
+`Sections` is an array section with same selector.
+
+### Helpers function
+#### 1. Verify text (Element)
+We support define an element with text value for element.
+```
+element :title_label, 'id', 'com.hoangtaiki:id/title_label', text: 'Home Screen'
+```
+And we can use function to verify element appear and have text value by calling below function
+```
+title_label_verify_text
+```
+#### 2. Existence and nonexistence checker (Element and Section)
+To determine the existence of an element
+```
+wait_until_has_title_label
+```
+This function use implicit waits and try to find the element until time out. This function will return true if the element is existence and `Raise` if the element is nonexistence.
+
+To determine the nonexistence of an element
+```
+wait_until_has_no_title_label
+```
+This function use implicit waits and check until the element does not exist. This function will return true if the element is nonexistence and `Raise` if the element is existence.
+
+#### 3. Enable and disable checker (Element and Section)
+Wait until an element is enable
+```
+wait_until_title_label_enable
+```
+Wait until an element is disable
+```
+wait_until_title_label_disable
+```
+
+#### 4. Wait and find until elements is not empty (Elements and Sections)
+```
+elements :cells, 'id', 'com.hoangtaiki:id/cell'
+```
+#### Wait and find until elements is not empty
+```
+get_all_cells
+```
+This function use implicit waits and find until cells is not empty.
