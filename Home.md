@@ -57,36 +57,27 @@ end
 `Sections` is an array section with same selector.
 
 ### Helpers function
-#### 1. Verify text (Element)
-We support define an element with text value for element.
-```
-element :title_label, 'id', 'com.hoangtaiki:id/title_label', text: 'Home Screen'
-```
-And we can use function to verify element appear and have text value by calling below function
-```
-title_label_verify_text
-```
-#### 2. Existence and nonexistence checker (Element and Section)
+#### 1. Existence and nonexistence checker (Element and Section)
 To determine the existence of an element
 ```
-wait_until_has_title_label
+has_title_label
 ```
 This function use implicit waits and try to find the element until time out. This function will return true if the element is existence and `Raise` if the element is nonexistence.
 
 To determine the nonexistence of an element
 ```
-wait_until_has_no_title_label
+has_no_title_label
 ```
 This function use implicit waits and check until the element does not exist. This function will return true if the element is nonexistence and `Raise` if the element is existence.
 
 #### 3. Enable and disable checker (Element and Section)
 Wait until an element is enable
 ```
-wait_until_title_label_enable
+title_label_enable
 ```
 Wait until an element is disable
 ```
-wait_until_title_label_disable
+title_label_disable
 ```
 
 #### 4. Wait and find until elements is not empty (Elements and Sections)
